@@ -1,0 +1,415 @@
+{
+  "items": [
+    {
+      "name": "Certificate",
+      "price": 27,
+      "nmu": true,
+      "emoji": "🎓",
+      "extras": [
+        {
+          "name": "Atchar +R5",
+          "cost": 5
+        },
+        {
+          "name": "Fried Egg +R4",
+          "cost": 4
+        },
+        {
+          "name": "Polony +R3",
+          "cost": 3
+        },
+        {
+          "name": "Extra Vienna +R10",
+          "cost": 10
+        },
+        {
+          "name": "Sauce",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "name": "Diploma",
+      "price": 35,
+      "nmu": true,
+      "emoji": "🎓",
+      "extras": [
+        {
+          "name": "Atchar +R5",
+          "cost": 5
+        },
+        {
+          "name": "Polony +R3",
+          "cost": 3
+        },
+        {
+          "name": "Extra Cheese +R4",
+          "cost": 4
+        },
+        {
+          "name": "Sauce",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "name": "Degree",
+      "price": 40,
+      "nmu": true,
+      "emoji": "🎓",
+      "extras": [
+        {
+          "name": "Atchar +R5",
+          "cost": 5
+        },
+        {
+          "name": "Extra Egg +R4",
+          "cost": 4
+        },
+        {
+          "name": "Extra Cheese +R4",
+          "cost": 4
+        },
+        {
+          "name": "Sauce",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "name": "Honours",
+      "price": 57,
+      "nmu": true,
+      "emoji": "🏆",
+      "extras": [
+        {
+          "name": "Atchar +R5",
+          "cost": 5
+        },
+        {
+          "name": "Extra Egg +R4",
+          "cost": 4
+        },
+        {
+          "name": "Extra Cheese +R4",
+          "cost": 4
+        },
+        {
+          "name": "Extra Russian +R15",
+          "cost": 15
+        },
+        {
+          "name": "Sauce",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "name": "Kiddies Kota",
+      "price": 15,
+      "nmu": false,
+      "emoji": "🥖",
+      "extras": [
+        {
+          "name": "Cheese +R4",
+          "cost": 4
+        },
+        {
+          "name": "Atchar +R5",
+          "cost": 5
+        },
+        {
+          "name": "Greens +R2",
+          "cost": 2
+        },
+        {
+          "name": "Egg +R4",
+          "cost": 4
+        },
+        {
+          "name": "Vienna +R10",
+          "cost": 10
+        }
+      ]
+    },
+    {
+      "name": "Medium Kota",
+      "price": 25,
+      "nmu": false,
+      "emoji": "🥖",
+      "extras": [
+        {
+          "name": "Atchar +R5",
+          "cost": 5
+        },
+        {
+          "name": "Greens +R2",
+          "cost": 2
+        },
+        {
+          "name": "Egg +R4",
+          "cost": 4
+        },
+        {
+          "name": "Polony +R3",
+          "cost": 3
+        },
+        {
+          "name": "Russian +R15",
+          "cost": 15
+        }
+      ]
+    },
+    {
+      "name": "Large Kota",
+      "price": 30,
+      "nmu": false,
+      "emoji": "🥖",
+      "extras": [
+        {
+          "name": "Cheese +R4",
+          "cost": 4
+        },
+        {
+          "name": "Atchar +R5",
+          "cost": 5
+        },
+        {
+          "name": "Extra Russian +R15",
+          "cost": 15
+        },
+        {
+          "name": "Sauce",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "name": "Cheesy Large",
+      "price": 40,
+      "nmu": false,
+      "emoji": "🧀",
+      "extras": [
+        {
+          "name": "Atchar +R5",
+          "cost": 5
+        },
+        {
+          "name": "Polony +R3",
+          "cost": 3
+        },
+        {
+          "name": "Extra Egg +R4",
+          "cost": 4
+        },
+        {
+          "name": "Sauce",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "name": "Kota Burger",
+      "price": 55,
+      "nmu": false,
+      "emoji": "👑",
+      "extras": [
+        {
+          "name": "Atchar +R5",
+          "cost": 5
+        },
+        {
+          "name": "Greens +R2",
+          "cost": 2
+        },
+        {
+          "name": "Extra Cheese +R4",
+          "cost": 4
+        },
+        {
+          "name": "Sauce",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "name": "Loaded Chow",
+      "price": 45,
+      "nmu": false,
+      "emoji": "🌪️",
+      "extras": [
+        {
+          "name": "Extra Fries +R15",
+          "cost": 15
+        },
+        {
+          "name": "Extra Sauce",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "name": "Kiddies Burger",
+      "price": 30,
+      "nmu": false,
+      "emoji": "🍔",
+      "extras": [
+        {
+          "name": "Lettuce",
+          "cost": 0
+        },
+        {
+          "name": "Tomato",
+          "cost": 0
+        },
+        {
+          "name": "Sauce",
+          "cost": 0
+        },
+        {
+          "name": "Atchar +R5",
+          "cost": 5
+        },
+        {
+          "name": "Extra Cheese +R4",
+          "cost": 4
+        }
+      ]
+    },
+    {
+      "name": "Sandwich",
+      "price": 35,
+      "nmu": false,
+      "emoji": "🥪",
+      "extras": [
+        {
+          "name": "Greens +R2",
+          "cost": 2
+        },
+        {
+          "name": "Atchar +R5",
+          "cost": 5
+        },
+        {
+          "name": "Polony +R3",
+          "cost": 3
+        },
+        {
+          "name": "Extra Vienna +R10",
+          "cost": 10
+        },
+        {
+          "name": "Sauce",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "name": "Small Spiced Fries",
+      "price": 25,
+      "nmu": false,
+      "emoji": "🍟",
+      "extras": [
+        {
+          "name": "Ketchup",
+          "cost": 0
+        },
+        {
+          "name": "Chilli Sauce",
+          "cost": 0
+        },
+        {
+          "name": "Cheese Sauce",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "name": "Large Spiced Fries",
+      "price": 45,
+      "nmu": false,
+      "emoji": "🍟",
+      "extras": [
+        {
+          "name": "Ketchup",
+          "cost": 0
+        },
+        {
+          "name": "Chilli Sauce",
+          "cost": 0
+        },
+        {
+          "name": "Cheese Sauce",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "name": "Russian Vienna Fries",
+      "price": 50,
+      "nmu": false,
+      "emoji": "🍟",
+      "extras": [
+        {
+          "name": "Atchar +R5",
+          "cost": 5
+        },
+        {
+          "name": "Chilli Sauce",
+          "cost": 0
+        },
+        {
+          "name": "Cheese Sauce",
+          "cost": 0
+        }
+      ]
+    }
+  ],
+  "sides": [
+    {
+      "name": "Short Russian",
+      "price": 15,
+      "emoji": "🌭"
+    },
+    {
+      "name": "Vienna",
+      "price": 10,
+      "emoji": "🌭"
+    },
+    {
+      "name": "Burger Patty",
+      "price": 20,
+      "emoji": "🥩"
+    },
+    {
+      "name": "Kota Bread",
+      "price": 5,
+      "emoji": "🍞"
+    },
+    {
+      "name": "Fried Egg",
+      "price": 4,
+      "emoji": "🍳"
+    },
+    {
+      "name": "Cheese Slice",
+      "price": 4,
+      "emoji": "🧀"
+    },
+    {
+      "name": "Atchar",
+      "price": 5,
+      "emoji": "🫙"
+    },
+    {
+      "name": "Polony Slice",
+      "price": 3,
+      "emoji": "🥓"
+    },
+    {
+      "name": "Greens",
+      "price": 2,
+      "emoji": "🥬"
+    }
+  ]
+}
