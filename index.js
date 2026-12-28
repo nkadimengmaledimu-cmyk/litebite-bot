@@ -50,7 +50,10 @@ const DATA_FILE =
   process.env.ORDERS_FILE || path.join(__dirname, "orders.json");
 
 function loadFileOrders() {
-  if (fileOrders) return fileOrders;
+  // Re-read from disk on every call (small store, negligible cost) so that
+  // retention deletions and any external edits take effect immediately
+  // instead of serving a stale in-memory copy. persistFileOrders() writes
+  // the Map it is given, so callers must persist after mutating the result.
   try {
     fileOrders = new Map(
       Object.entries(JSON.parse(fs.readFileSync(DATA_FILE, "utf8") || "{}"))
@@ -65,6 +68,41 @@ function persistFileOrders() {
     fs.writeFileSync(DATA_FILE, JSON.stringify(Object.fromEntries(fileOrders)));
   } catch (err) {
     console.error("Could not persist orders file:", err.message);
+  }
+}
+
+// Data retention (see Terms & Conditions clause 11): an order's personal
+// details are kept for 90 days from the order date, then deleted. Expiry is
+// checked lazily whenever an order is read or saved, so no background job is
+// needed. The order-number counter is kept (it is not personal data) so
+// numbers are never reused.
+const ORDER_RETENTION_MS = 90 * 24 * 60 * 60 * 1000; // 90 days
+
+function orderDateMs(order) {
+  const t = order && order.date ? Date.parse(order.date) : NaN;
+  return Number.isFinite(t) ? t : null;
+}
+
+function isExpiredOrder(order) {
+  const t = orderDateMs(order);
+  return t !== null && Date.now() - t > ORDER_RETENTION_MS;
+}
+
+async function deleteOrder(key) {
+  const k = String(key || "").toUpperCase();
+  if (useRedis()) {
+    try {
+      await redisCommand("DEL", `lb:order:${k}`);
+      return;
+    } catch (err) {
+      console.error("Redis DEL failed:", err.message);
+    }
+  }
+  if (process.env.ORDERS_FILE) {
+    const store = loadFileOrders();
+    if (store.delete(k)) persistFileOrders();
+  } else {
+    memoryOrders.delete(k);
   }
 }
 
@@ -90,21 +128,36 @@ async function redisCommand(...args) {
 
 async function getOrder(orderNum) {
   const key = String(orderNum || "").toUpperCase();
+  let order = null;
   if (useRedis()) {
     try {
       const raw = await redisCommand("GET", `lb:order:${key}`);
-      return raw ? JSON.parse(raw) : null;
+      order = raw ? JSON.parse(raw) : null;
     } catch (err) {
       console.error("Redis GET failed, falling back to memory:", err.message);
-      return memoryOrders.get(key) || null;
+      order = memoryOrders.get(key) || null;
     }
+  } else if (process.env.ORDERS_FILE) {
+    order = loadFileOrders().get(key) || null;
+  } else {
+    order = memoryOrders.get(key) || null;
   }
-  if (process.env.ORDERS_FILE) return loadFileOrders().get(key) || null;
-  return memoryOrders.get(key) || null;
+  // Retention: an order older than 90 days is deleted and treated as gone.
+  if (order && isExpiredOrder(order)) {
+    await deleteOrder(key);
+    return null;
+  }
+  return order;
 }
 
 async function saveOrder(order) {
   const key = String(order.orderNum || "").toUpperCase();
+  // Retention: never write back an expired order (e.g. a late admin update
+  // must not resurrect personal details that should already be deleted).
+  if (isExpiredOrder(order)) {
+    await deleteOrder(key);
+    return;
+  }
   if (useRedis()) {
     try {
       await redisCommand("SET", `lb:order:${key}`, JSON.stringify(order));
@@ -130,14 +183,34 @@ async function nextOrderNum() {
       console.error("Redis INCR failed, falling back to counter:", err.message);
     }
   }
-  // File/in-memory fallback counter (still survives restarts with a file).
-  const store = process.env.ORDERS_FILE ? loadFileOrders() : memoryOrders;
-  let seq = 0;
-  for (const o of store.values()) {
-    const m = /^LB(\d+)$/.exec(o.orderNum || "");
-    if (m) seq = Math.max(seq, parseInt(m[1], 10));
+  // File/in-memory fallback counter. The sequence is persisted in its own
+  // small file (orders file minus ".json", plus ".seq.json") so it survives
+  // restarts AND order deletions — order numbers are never reused even after
+  // every order has expired. It holds no personal data.
+  if (process.env.ORDERS_FILE) {
+    const seqFile = DATA_FILE.replace(/\.json$/i, "") + ".seq.json";
+    let seq = 0;
+    try {
+      seq = parseInt(JSON.parse(fs.readFileSync(seqFile, "utf8")).seq, 10) || 0;
+    } catch (_) {
+      // First run (or unreadable): seed from any existing orders, then save.
+      for (const o of loadFileOrders().values()) {
+        const m = /^LB(\d+)$/.exec(o.orderNum || "");
+        if (m) seq = Math.max(seq, parseInt(m[1], 10));
+      }
+    }
+    seq += 1;
+    try {
+      fs.writeFileSync(seqFile, JSON.stringify({ seq }));
+    } catch (err) {
+      console.error("Could not persist order sequence:", err.message);
+    }
+    return `LB${String(seq).padStart(3, "0")}`;
   }
-  return `LB${String(seq + 1).padStart(3, "0")}`;
+  // In-memory only: keep the counter in module state so deletions (retention
+  // expiry) can never cause a number to be reused within this process.
+  memorySeq = (memorySeq || 0) + 1;
+  return `LB${String(memorySeq).padStart(3, "0")}`;
 }
 
 // ---------------------------------------------------------------------------
